@@ -27,7 +27,7 @@ struct MenuBarLabel: View {
 /// menu bars, black on light ones, and inverts it when the menu is open, like the system icons.
 enum MenuBarIcon {
     static let image: NSImage? = {
-        guard let url = Bundle.module.url(forResource: "MenuBarIcon", withExtension: "pdf"),
+        guard let url = AppResources.bundle.url(forResource: "MenuBarIcon", withExtension: "pdf"),
               let img = NSImage(contentsOf: url) else { return nil }
         img.size = NSSize(width: 18, height: 18)
         img.isTemplate = true

@@ -37,7 +37,7 @@ enum SymbolicHotKeys {
     }
 
     private static let labels: [Int: String] = {
-        guard let url = Bundle.module.url(forResource: "symbolic-hotkey-labels", withExtension: "json"),
+        guard let url = AppResources.bundle.url(forResource: "symbolic-hotkey-labels", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let raw = try? JSONDecoder().decode([String: String].self, from: data) else { return [:] }
         var out: [Int: String] = [:]
@@ -80,7 +80,7 @@ struct ChromeShortcut: Decodable {
     }
 
     static func loadBundled() -> [ChromeShortcut] {
-        guard let url = Bundle.module.url(forResource: "chrome-shortcuts", withExtension: "json"),
+        guard let url = AppResources.bundle.url(forResource: "chrome-shortcuts", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let list = try? JSONDecoder().decode([ChromeShortcut].self, from: data) else {
             return []

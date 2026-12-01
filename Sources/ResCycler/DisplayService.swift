@@ -312,7 +312,7 @@ final class DisplayPlacerService: DisplayService {
     private let runner: ProcessRunner
 
     init() throws {
-        guard let url = Bundle.module.url(forResource: "displayplacer", withExtension: nil) else {
+        guard let url = AppResources.bundle.url(forResource: "displayplacer", withExtension: nil) else {
             throw DisplayServiceError.displayplacerMissing
         }
         binaryURL = url

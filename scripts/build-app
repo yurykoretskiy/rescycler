@@ -29,6 +29,14 @@ private typealias RecorderLocalState<Value> = SwiftUI.State<Value>
 ' "$modifiers" > "$modifiers.rescycler"
   mv "$modifiers.rescycler" "$modifiers"
 fi
+# Resolve the nested localization bundle on SwiftPM versions that look beside
+# the executable instead of inside a macOS app’s Resources directory.
+localizations="$keyboard_source/Sources/KeyboardShortcuts/Utilities.swift"
+if grep -q 'bundle: .module,' "$localizations"; then
+  sed 's/bundle: .module,/bundle: Bundle.main.url(forResource: "KeyboardShortcuts_KeyboardShortcuts", withExtension: "bundle").flatMap(Bundle.init(url:)) ?? .module,/' \
+    "$localizations" > "$localizations.rescycler"
+  mv "$localizations.rescycler" "$localizations"
+fi
 swift build -c release --disable-automatic-resolution
 output="$(swift build -c release --show-bin-path)"
 app="$PWD/.build/ResCycler.app"
