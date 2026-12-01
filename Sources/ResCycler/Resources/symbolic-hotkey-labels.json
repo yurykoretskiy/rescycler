@@ -1,0 +1,23 @@
+{
+  "64": "Spotlight",
+  "65": "Show Spotlight window",
+  "32": "Mission Control",
+  "33": "Application windows",
+  "79": "Move left a space",
+  "81": "Move right a space",
+  "118": "Switch to Desktop 1",
+  "119": "Switch to Desktop 2",
+  "28": "Screenshot to file (full)",
+  "29": "Screenshot to clipboard (full)",
+  "30": "Screenshot to file (selection)",
+  "31": "Screenshot to clipboard (selection)",
+  "184": "Screenshot and recording options",
+  "60": "Switch to previous input source",
+  "61": "Switch to next input source",
+  "52": "Show Dock",
+  "59": "Move focus to menu bar",
+  "98": "Turn Zoom on or off",
+  "21": "Show Help menu",
+  "162": "Show Launchpad",
+  "163": "Show Notification Center"
+}

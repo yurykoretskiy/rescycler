@@ -1,0 +1,46 @@
+#!/bin/bash
+# Assemble a locally built app. Launch is a separate user action.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+helper_prefix="${DISPLAYPLACER_PREFIX:-$(brew --prefix displayplacer)}"
+install -m 755 "$helper_prefix/bin/displayplacer" Sources/ResCycler/Resources/displayplacer
+if [[ ! -d Vendor/KeyboardShortcuts ]]; then
+  swift package --force-resolved-versions resolve
+  keyboard_source=".build/checkouts/KeyboardShortcuts"
+else
+  keyboard_source="Vendor/KeyboardShortcuts"
+fi
+# The command line tools lack SwiftUI's Xcode-only preview macro plugin.
+# Keep preview declarations available under Xcode, excluding them from a CLT build.
+recorder="$keyboard_source/Sources/KeyboardShortcuts/Recorder.swift"
+if ! grep -q '^#if canImport(PreviewsMacros)' "$recorder"; then
+  awk '/^#Preview/ && !preview { print "#if canImport(PreviewsMacros)"; preview=1 }
+       preview && /^#endif$/ { print "#endif"; preview=0 }
+       {print}' "$recorder" > "$recorder.rescycler"
+  mv "$recorder.rescycler" "$recorder"
+fi
+# SwiftUI exposes State as both a property wrapper and an Xcode-only macro in newer SDKs.
+# Select the public property wrapper explicitly in the pinned dependency.
+modifiers="$keyboard_source/Sources/KeyboardShortcuts/ViewModifiers.swift"
+if grep -q '@State private' "$modifiers"; then
+  sed -e 's/@State private/@RecorderLocalState private/g' \
+      -e '/^import SwiftUI$/a\
+private typealias RecorderLocalState<Value> = SwiftUI.State<Value>
+' "$modifiers" > "$modifiers.rescycler"
+  mv "$modifiers.rescycler" "$modifiers"
+fi
+swift build -c release --disable-automatic-resolution
+output="$(swift build -c release --show-bin-path)"
+app="$PWD/.build/ResCycler.app"
+contents="$app/Contents"
+mkdir -p "$contents/MacOS" "$contents/Resources" "$contents/Resources/Licenses"
+install -m 755 "$output/ResCycler" "$contents/MacOS/"
+install -m 644 Assets/Info.plist "$contents/Info.plist"
+install -m 644 Assets/ResCycler.icns "$contents/Resources/"
+for bundle in "$output"/*.bundle; do
+  ditto "$bundle" "$contents/Resources/$(basename "$bundle")"
+done
+install -m 644 LICENSE ThirdPartyNotices/*.txt "$contents/Resources/Licenses/"
+codesign --force --sign - "$app"
+codesign --verify --strict "$app"
+printf 'Built %s\n' "$app"

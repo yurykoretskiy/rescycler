@@ -1,0 +1,20 @@
+[
+  { "name": "New Tab",              "keyCode": 17, "modifiers": ["command"] },
+  { "name": "New Window",           "keyCode": 45, "modifiers": ["command"] },
+  { "name": "New Incognito Window", "keyCode": 45, "modifiers": ["command", "shift"] },
+  { "name": "Close Tab",            "keyCode": 13, "modifiers": ["command"] },
+  { "name": "Reopen Last Tab",      "keyCode": 17, "modifiers": ["command", "shift"] },
+  { "name": "Address Bar",          "keyCode": 37, "modifiers": ["command"] },
+  { "name": "Find",                 "keyCode": 3,  "modifiers": ["command"] },
+  { "name": "Find Next",            "keyCode": 5,  "modifiers": ["command"] },
+  { "name": "Reload",               "keyCode": 15, "modifiers": ["command"] },
+  { "name": "Hard Reload",          "keyCode": 15, "modifiers": ["command", "shift"] },
+  { "name": "Developer Tools",      "keyCode": 34, "modifiers": ["command", "option"] },
+  { "name": "View Source",          "keyCode": 9,  "modifiers": ["command", "option"] },
+  { "name": "Downloads",            "keyCode": 2,  "modifiers": ["command", "shift"] },
+  { "name": "History",              "keyCode": 4,  "modifiers": ["command"] },
+  { "name": "Bookmark Manager",     "keyCode": 11, "modifiers": ["command", "option"] },
+  { "name": "Zoom In",              "keyCode": 24, "modifiers": ["command"] },
+  { "name": "Zoom Out",             "keyCode": 27, "modifiers": ["command"] },
+  { "name": "Actual Size",          "keyCode": 29, "modifiers": ["command"] }
+]
