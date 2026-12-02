@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/images/rescycler-banner.png" width="900" alt="ResCycler: a menu bar app for your MacBook. Choose which side your external monitor is on, and whether it stands upright. Shown next to the real ResCycler menu with its four monitor positions."></p>
+<p align="center"><img src="docs/images/rescycler-banner.png" width="900" alt="ResCycler: macOS forgets where your external monitor is. ResCycler remembers. Set the side and orientation once from the menu bar; after every reconnect or restart it puts the monitor back, with no dragging displays in System Settings. Shown next to the real ResCycler menu."></p>
 
 <p align="center"><sub>macOS 14+ · Apple silicon MacBook · one external display · free and open source (MIT)</sub></p>
 
-<p align="center"><img src="docs/images/rescycler-how-it-works.gif" width="800" alt="How it works: click right in the menu and the monitor moves to the right; click portrait and it stands upright; unplug it and plug it back in, and ResCycler restores the layout."></p>
+<p align="center"><img src="docs/images/rescycler-how-it-works.gif" width="800" alt="How it works: the monitor is on the other side of the desk today, so you click right in the menu and it moves, without System Settings. You click portrait and macOS matches the upright monitor. You unplug it, macOS forgets the layout, and ResCycler restores it."></p>
 
 ## Install
 
@@ -17,7 +17,7 @@ Homebrew builds the app on your Mac and the second command opens it in the menu 
 
 1. Click the ResCycler icon in the menu bar.
 2. Pick where the monitor sits: left or right, landscape or portrait.
-3. Keep **Restore arrangement automatically** on, and ResCycler puts the monitor back after every reconnect.
+3. ResCycler remembers that choice. Keep **Restore arrangement automatically** on, and it puts the monitor back after every reconnect or restart.
 
 The shortcut **⌃⌥⌘R** cycles through the MacBook resolutions you choose in **Edit preset list…**
 
