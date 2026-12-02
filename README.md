@@ -2,7 +2,7 @@
 
 <p align="center"><sub>macOS 14+ · Apple silicon MacBook · one external display · free and open source (MIT)</sub></p>
 
-<p align="center"><img src="docs/images/rescycler-how-it-works.gif" width="800" alt="How it works: the monitor is on the other side of the desk today, so you click right in the menu and it moves, without System Settings. You click portrait and macOS matches the upright monitor. You unplug it, macOS forgets the layout, and ResCycler restores it."></p>
+<p align="center"><img src="docs/images/rescycler-four-positions.gif" width="800" alt="The four positions from the ResCycler menu: left landscape, right landscape, right portrait and left portrait. A green arrow shows the monitor moving with one click, and ResCycler keeps it there."></p>
 
 ## Install
 
