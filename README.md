@@ -11,49 +11,36 @@ brew install yurykoretskiy/tap/rescycler
 rescycler
 ```
 
-Homebrew builds the app on your Mac and the second command opens it in the menu bar. Turn on **Launch at login** in the menu so your layout also comes back after a restart.
+<sub>Requires Apple silicon, macOS 14+, Homebrew and Apple Command Line Tools with Swift 6 support. One external display in extended mode; MacBook open. Builds locally; beta not notarized. Turn on Launch at login so your layout also comes back after a restart.</sub>
 
 ## How it works
 
-1. Click the ResCycler icon in the menu bar.
-2. Pick where the monitor sits: left or right, landscape or portrait.
-3. ResCycler remembers that choice. Keep **Restore arrangement automatically** on, and it puts the monitor back after every reconnect or restart.
-
-The shortcut **⌃⌥⌘R** cycles through the MacBook resolutions you choose in **Edit preset list…**
+Open the menu, choose your monitor arrangement and select resolution presets. Use the default shortcut ⌃⌥⌘R or record your own.
 
 <details>
-<summary>Requirements and installation details</summary>
+<summary><b>Compatibility, testing and privacy</b></summary>
+<br>
 
-You need an **Apple silicon MacBook**, Homebrew, and Apple Command Line Tools with Swift 6 support. The app targets **macOS 14 or later**. For arrangement controls, keep the MacBook open and connect one external display in extended desktop mode.
+**Compatibility.** With the built-in display alone, resolution cycling is available. Mirroring, multiple external displays and ambiguous setups disable arrangement changes. Either display may be primary; ResCycler uses their logical desktop dimensions to place the adjoining edges together. Side-only moves preserve rotation, including 270° portrait. On a fresh install, ResCycler reads the current arrangement and waits for your first selection before managing the external monitor. The menu image is rendered from the app’s SwiftUI view with example presets.
 
-The formula pins the app and keyboard-shortcut source archives by checksum and obtains displayplacer from Homebrew. The resulting app has a local ad-hoc signature. Apple has not notarized this beta. [Inspect the formula](https://github.com/yurykoretskiy/homebrew-tap/blob/main/Formula/rescycler.rb) · [Fresh Mac installation check](https://github.com/yurykoretskiy/homebrew-tap/actions/workflows/rescycler-install.yml)
+**Testing.** All four arrangements were tested on a MacBook with a 1470-point-wide desktop and a 1600 × 900 portable monitor, with each display primary. The checks read back the actual desktop coordinates, rotation and primary display after each change. Side changes preserved 180° and 270° rotation, and resolution cycling from 1470 to 1280 preserved the selected primary screen. Eleven regression tests cover fresh preferences, failed restore attempts, migration, unsupported displays and helper timeouts. Other monitors, docks and physical reconnects remain useful areas for feedback. [Build and testing guide](docs/build-and-test.md)
 
-On a fresh install, ResCycler reads the current arrangement and waits for your first selection before managing the external monitor. Either screen can be primary; ResCycler uses their logical desktop dimensions to place the adjoining edges together. A side-only move preserves the current rotation, including 270° portrait.
+**Privacy.** Preferences and display configuration stay local. ResCycler reads system shortcut settings for conflict detection and uses a bundled Chrome shortcuts table. The app contains no analytics or account service. Homebrew and Swift Package Manager access the network for build dependencies.
 
-With the built-in display alone, resolution cycling is available. With mirrored screens, multiple external displays or an ambiguous setup, ResCycler suppresses arrangement changes. The menu image is rendered from the app’s SwiftUI view with example presets.
+**Installation details.** The formula pins the app and keyboard-shortcut source archives by checksum and obtains displayplacer from Homebrew. The resulting app has a local ad-hoc signature; Apple has not notarized this beta. [Inspect the formula](https://github.com/yurykoretskiy/homebrew-tap/blob/main/Formula/rescycler.rb) · [Fresh Mac installation check](https://github.com/yurykoretskiy/homebrew-tap/actions/workflows/rescycler-install.yml)
 
 </details>
 
 <details>
-<summary>How this beta was tested</summary>
+<summary><b>Update or uninstall</b></summary>
+<br>
 
-On a MacBook with a 1470-point-wide desktop and a 1600 × 900 portable monitor, all four arrangements were exercised with each display primary. The checks read back the actual desktop coordinates, rotation and primary display after each change. A side change preserved 270° and 180° rotation, and cycling the laptop resolution from 1470 to 1280 preserved the selected primary screen.
-
-Eleven automated regression tests also cover fresh preferences, failed restore attempts, preference migration, unsupported displays and helper timeouts. Other monitors, docks and physical reconnects are useful areas for tester feedback. [Build and testing guide](docs/build-and-test.md)
-
-</details>
-
-<details>
-<summary>Privacy, updates and uninstall</summary>
-
-ResCycler stores preferences in your macOS user account. It reads system shortcut settings to identify conflicts and uses a bundled table of Chrome shortcuts. Display configuration happens locally. The app contains no analytics or account service. Homebrew and Swift Package Manager access the network to obtain build dependencies.
-
-Quit the app before updating with `brew upgrade rescycler`, then run `rescycler` again. To remove the app, quit it and run `brew uninstall rescycler`.
+Quit ResCycler before running `brew upgrade rescycler`, then run `rescycler` again. To remove it, quit the app and run `brew uninstall rescycler`.
 
 </details>
 
 ## Feedback
 
-[Report a problem](https://github.com/yurykoretskiy/rescycler/issues/new). Include your Mac model, macOS version, screen count, primary display, and what happened after switching sides or reconnecting. Omit display identifiers and personal details.
+[Report an issue](https://github.com/yurykoretskiy/rescycler/issues/new) or share your experience with a different display or dock. Include your Mac model, macOS version, display count and what happened; omit display identifiers and personal details.
 
-Built with SwiftUI, [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts), and [displayplacer](https://github.com/jakehilborn/displayplacer). [MIT license](LICENSE) · [Third-party notices](ThirdPartyNotices)
+<sub>Built with SwiftUI, [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) and [displayplacer](https://github.com/jakehilborn/displayplacer). [MIT license](LICENSE) · [Third-party notices](ThirdPartyNotices)</sub>
