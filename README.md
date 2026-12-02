@@ -1,8 +1,16 @@
-<p align="center"><img src="docs/images/rescycler-banner.png" width="900" alt="ResCycler: macOS forgets where your external monitor is. ResCycler remembers. Set the side and orientation once from the menu bar; after every reconnect or restart it puts the monitor back, with no dragging displays in System Settings. Shown next to the real ResCycler menu."></p>
+<p align="center"><img src="docs/images/rescycler-banner.png" width="900" alt="ResCycler. macOS forgets where your external monitor is. ResCycler remembers. Shown next to the real ResCycler menu with its four monitor positions."></p>
+
+<p align="center">A macOS menu bar app to save your preferred display setup, rearrange your external monitor, and cycle display resolutions.</p>
 
 <p align="center"><sub>macOS 14+ · Apple silicon MacBook · one external display · free and open source (MIT)</sub></p>
 
 <p align="center"><img src="docs/images/rescycler-four-positions.gif" width="800" alt="The four positions from the ResCycler menu: left landscape, right landscape, right portrait and left portrait. A green arrow shows the monitor moving with one click, and ResCycler keeps it there."></p>
+
+## How it works
+
+Set the side and orientation once from the menu bar. After every reconnect or restart, it puts the monitor back. No more dragging displays in System Settings.
+
+The shortcut ⌃⌥⌘R cycles through the MacBook resolutions you pick in **Edit preset list…**, or record your own shortcut.
 
 ## Install
 
@@ -12,10 +20,6 @@ rescycler
 ```
 
 <sub>Requires Apple silicon, macOS 14+, Homebrew and Apple Command Line Tools with Swift 6 support. One external display in extended mode; MacBook open. Builds locally; beta not notarized. Turn on Launch at login so your layout also comes back after a restart.</sub>
-
-## How it works
-
-Open the menu, choose your monitor arrangement and select resolution presets. Use the default shortcut ⌃⌥⌘R or record your own.
 
 <details>
 <summary><b>Compatibility, testing and privacy</b></summary>
