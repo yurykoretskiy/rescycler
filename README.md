@@ -8,7 +8,7 @@
 
 ## How it works
 
-Set the side and orientation once from the menu bar. After every reconnect or restart, it puts the monitor back. No more dragging displays in System Settings.
+Set the side and orientation once from the menu bar. After a reconnect or restart, it puts the monitor back. No more dragging displays in System Settings.
 
 The shortcut ⌃⌥⌘R cycles through the MacBook resolutions you pick in **Edit preset list…**, or record your own shortcut.
 
