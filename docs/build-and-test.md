@@ -43,3 +43,27 @@ Record the original monitor positions, angles, resolution and primary display be
 | Turn restoration off, then move a screen in System Settings | Your manual layout persists. |
 
 Restore the original display configuration when finished. Include hardware, OS version, expected result and observed result in an issue. A fixture test cannot establish how a particular monitor handles rotation.
+
+## Publish a beta
+
+<!-- #claude -->
+Users install from `Formula/rescycler.rb` in [yurykoretskiy/homebrew-tap](https://github.com/yurykoretskiy/homebrew-tap). The formula builds from the tagged source archive, so `brew upgrade rescycler` sees a new beta only after the formula changes.
+
+1. In this repository, raise `CFBundleVersion` in `Assets/Info.plist` by one (beta.2 is `13002`). Keep `CFBundleShortVersionString` at the release number. Run `./scripts/build-app` and `swift test`, then commit.
+2. Tag the commit and push both:
+
+   ```sh
+   git tag -a v1.3.0-beta.3 -m "ResCycler v1.3.0-beta.3"
+   git push --atomic origin main refs/tags/v1.3.0-beta.3
+   ```
+
+3. Hash the archive Homebrew will download:
+
+   ```sh
+   curl -fsSL https://github.com/yurykoretskiy/rescycler/archive/refs/tags/v1.3.0-beta.3.tar.gz | shasum -a 256
+   ```
+
+4. In the tap, change only the top-level `url`, `version` and `sha256` in `Formula/rescycler.rb`. Leave the `keyboard-shortcuts` resource checksum alone unless `Package.resolved` changed. Push the tap's `main`.
+5. Check that the tap's [Fresh Mac install](https://github.com/yurykoretskiy/homebrew-tap/actions/workflows/rescycler-install.yml) workflow passes, then run `brew update && brew upgrade rescycler` on a Mac with the previous beta.
+
+A GitHub release page is optional. Homebrew uses only the tag archive and the formula.
