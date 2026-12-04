@@ -1,10 +1,8 @@
-<p align="center"><img src="docs/images/rescycler-banner.png" width="900" alt="ResCycler. macOS forgets where your external monitor is. ResCycler remembers. Shown next to the real ResCycler menu with its four monitor positions."></p>
+<p align="center"><img src="docs/images/rescycler-demo.gif" width="900" alt="Animation: a portable monitor moves around a MacBook through four positions (left landscape, right landscape, right portrait, left portrait). Each move is one click in the real ResCycler menu shown on the right, and ResCycler keeps the monitor there."></p>
 
 <p align="center">A macOS menu bar app to save your preferred display setup, rearrange your external monitor, and cycle display resolutions.</p>
 
 <p align="center"><sub>macOS 14+ · Apple silicon MacBook · one external display · free and open source (MIT)</sub></p>
-
-<p align="center"><img src="docs/images/rescycler-four-positions.gif" width="800" alt="The four positions from the ResCycler menu: left landscape, right landscape, right portrait and left portrait. A green arrow shows the monitor moving with one click, and ResCycler keeps it there."></p>
 
 ## How it works
 
