@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/rescycler-banner-animated.gif" width="900" alt="Animation: a portable monitor moves around a MacBook through four positions (left landscape, right landscape, right portrait, left portrait). Each move is one click in the real ResCycler menu shown on the right, and ResCycler keeps the monitor there."></p>
+<p align="center"><img src="docs/images/rescycler-demo.gif" width="900" alt="Animation: a portable monitor moves around a MacBook through four positions (left landscape, right landscape, right portrait, left portrait). Each move is one click in the real ResCycler menu shown on the right, and ResCycler keeps the monitor there."></p>
 
 <p align="center">A macOS menu bar app to save your preferred display setup, rearrange your external monitor, and cycle display resolutions.</p>
 
