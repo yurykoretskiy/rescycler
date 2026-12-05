@@ -78,6 +78,9 @@ struct MenuBarDropdown: View {
         }
         .padding(12)
         .frame(width: 280)
+        // Solid window color instead of the see-through panel material: over a light window
+        // the material turned mid-grey in dark mode and white text lost its contrast. #claude
+        .background(Color(nsColor: .windowBackgroundColor))
         .task { runConflictCheck(KeyboardShortcuts.getShortcut(for: .cycleResolution)) }
     }
 
@@ -138,8 +141,9 @@ struct MenuBarDropdown: View {
                     .frame(width: 140)
                     .disabled(!enabled)
             }
-            .foregroundStyle(enabled ? .secondary : Color.secondary.opacity(0.4))
-            .opacity(enabled ? 1.0 : 0.55)
+            // One level of dimming when off; dimming twice made the row unreadable. #claude
+            .foregroundStyle(.secondary)
+            .opacity(enabled ? 1.0 : 0.6)
             if enabled, let warning = conflictWarning {
                 Text(warning).font(.caption).foregroundStyle(.red)
             }
